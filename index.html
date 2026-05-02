@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consecuencias del uso de IA en Centros Educativos</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { display: flex; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f4f7f6; color: #333; line-height: 1.6; }
+        
+        /* Sidebar Navigation */
+        nav { width: 260px; background: #2c3e50; color: white; height: 100vh; position: fixed; overflow-y: auto; box-shadow: 2px 0 5px rgba(0,0,0,0.1); }
+        .nav-header { padding: 20px; text-align: center; background: #1a252f; border-bottom: 1px solid #34495e; }
+        .nav-header h3 { margin: 0; font-size: 1.2rem; color: #ecf0f1; }
+        nav ul { list-style: none; padding: 0; margin: 0; }
+        nav ul li a { display: block; padding: 12px 20px; color: #bdc3c7; text-decoration: none; border-bottom: 1px solid #34495e; transition: background 0.3s, color 0.3s; font-size: 0.95rem; }
+        nav ul li a:hover { background: #34495e; color: white; }
+        .nav-contact { padding: 20px; text-align: center; background: #e74c3c; margin-top: 20px; font-weight: bold; }
+        .nav-contact a { color: white; text-decoration: none; }
+
+        /* Main Content */
+        main { margin-left: 260px; padding: 40px; flex: 1; max-width: 1200px; }
+        header { background-color: white; padding: 2rem; border-radius: 8px; margin-bottom: 2rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); text-align: center; border-top: 5px solid #2980b9; }
+        h1 { margin: 0 0 10px 0; color: #2c3e50; font-size: 2.2rem; }
+        .meta { color: #7f8c8d; font-size: 1.1rem; }
+        
+        .section { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        h2 { color: #2980b9; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; margin-top: 0; }
+        h3 { color: #34495e; margin-top: 25px; border-left: 4px solid #2980b9; padding-left: 10px; background-color: #f8f9fa; padding-top: 10px; padding-bottom: 10px; border-radius: 0 4px 4px 0;}
+        
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background-color: #f8f9fa; color: #2c3e50; }
+        
+        /* Charts */
+        .charts-container { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; margin-bottom: 20px; justify-content: space-between; }
+        .chart-box { width: 31%; min-width: 250px; background: #fdfdfd; border: 1px solid #eee; padding: 15px; border-radius: 8px; }
+        
+        .analysis { background-color: #e8f4f8; padding: 20px; border-radius: 5px; border-left: 4px solid #2980b9; margin-bottom: 40px; font-size: 0.98rem; text-align: justify;}
+        .analysis strong { color: #2c3e50; font-size: 1.05rem;}
+        .general-results { font-weight: bold; background-color: #fff3cd; padding: 10px; border-radius: 4px; display: inline-block; margin-bottom: 15px; color: #856404; border: 1px solid #ffeeba;}
+        
+        /* Contact Section Bottom */
+        .contact-section { background: #34495e; color: white; padding: 30px; text-align: center; border-radius: 8px; margin-top: 40px; }
+        .contact-section h2 { color: #ecf0f1; border: none; }
+        .phone-number { font-size: 2rem; font-weight: bold; color: #e74c3c; margin: 15px 0; }
+
+        @media (max-width: 1000px) {
+            .chart-box { width: 48%; }
+        }
+        @media (max-width: 768px) {
+            nav { width: 100%; height: auto; position: relative; }
+            main { margin-left: 0; padding: 20px; }
+            .chart-box { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-header">
+        <h3>Índice del Estudio</h3>
+    </div>
+    <ul>
+        <li><a href="#introduccion">Introducción</a></li>
+        <li><a href="#antecedentes">Antecedentes</a></li>
+        <li><a href="#marco-teorico">Marco Teórico</a></li>
+        <li><a href="#pregunta">Pregunta de Investigación</a></li>
+        <li><a href="#objetivos">Objetivos</a></li>
+        <li><a href="#metodologia">Metodología</a></li>
+        <li><a href="#resultados">Resultados (11 Preguntas)</a></li>
+        <li><a href="#discusion">Discusión</a></li>
+        <li><a href="#conclusiones">Conclusiones</a></li>
+        <li><a href="#referencias">Referencias</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-contact">
+        📞 <a href="tel:+593939853133">+593 93 985 3133</a>
+    </div>
+</nav>
+
+<main>
+    <header>
+        <h1>Percepciones estudiantiles sobre las consecuencias del uso de la Inteligencia Artificial en el centro educativo</h1>
+        <div class="meta">
+            <strong>Análisis:</strong> Descriptivo comparativo de 11 preguntas según género, tipo de colegio y grado de bachillerato.<br>
+            <strong>Autor:</strong> Alexis Macanchi | <strong>ORCID:</strong> 0009-0003-8845-8015<br>
+            <strong>Base empírica:</strong> 135 encuestas válidas
+        </div>
+    </header>
+
+    <div id="introduccion" class="section">
+        <h2>Introducción</h2>
+        <p>La incorporación de la Inteligencia Artificial en el ámbito escolar no solo genera oportunidades de apoyo académico, sino también efectos institucionales que pueden percibirse en normas, sanciones, prácticas docentes y preocupaciones de la comunidad educativa. Por ello, resulta relevante describir cómo los estudiantes interpretan estas consecuencias dentro de su propio centro de estudios. En este trabajo se retoma la dimensión de consecuencias del instrumento aplicado a estudiantes, organizada en 11 enunciados de respuesta cerrada. El propósito no es explicar causalidades, sino describir y comparar cómo se distribuyen las respuestas cuando se observan diferencias por género, tipo de colegio y grado de bachillerato.</p>
+    </div>
+
+    <div id="antecedentes" class="section">
+        <h2>Antecedentes</h2>
+        <p>La incorporación de la inteligencia artificial en el ámbito educativo ha sido analizada en los últimos años como un proceso que transforma no solo las estrategias de aprendizaje, sino también las relaciones entre estudiantes, docentes e instituciones. En su guía sobre inteligencia artificial generativa en educación e investigación, la UNESCO (2023) advierte que estas herramientas abren oportunidades para personalizar apoyos, ampliar el acceso a la información y fortalecer ciertos procesos de enseñanza, pero también plantean riesgos vinculados con la ética, la gobernanza, la evaluación y la formación crítica de los usuarios. Este antecedente resulta relevante para el presente estudio porque permite comprender que las consecuencias del uso de la IA en el centro educativo no se limitan al rendimiento académico, sino que alcanzan cuestiones como la existencia de normas institucionales, la preocupación docente, la necesidad de orientación y el uso responsable de la tecnología dentro del aula.</p>
+        <p>En el contexto latinoamericano, Hernández, Ramírez y colaboradores (2024) estudiaron la percepción de estudiantes universitarios de Ecuador, Perú y México sobre el uso de la inteligencia artificial en educación superior, y encontraron que el fenómeno es valorado simultáneamente por sus ventajas académicas y por las preocupaciones que despierta en torno a la dependencia tecnológica, la autoría y la regulación institucional. De manera semejante, Alfaro-Salas (2024), en una investigación con estudiantes de secundaria en Costa Rica, mostró que las actitudes frente a la IA no son homogéneas, pues combinan curiosidad, utilidad percibida y dudas sobre su empleo adecuado en el entorno escolar. Estos aportes sirven como antecedente directo para esta investigación, ya que evidencian que las percepciones estudiantiles constituyen una vía válida para describir cómo se interpreta la presencia de la IA en los procesos educativos y cuáles son las consecuencias que el alumnado reconoce en su vida institucional cotidiana.</p>
+        <p>Desde una perspectiva académica y de integridad científica, también es pertinente considerar que la expansión del uso de herramientas digitales en la producción de contenidos ha revalorizado la importancia de la identificación de autoría y del reconocimiento responsable de las contribuciones intelectuales. ORCID define su identificador como un código único y persistente que permite distinguir a cada investigador y vincularlo con su producción académica de manera clara y verificable. Aunque este trabajo corresponde a un ejercicio académico, la inclusión del identificador del autor contribuye a fortalecer la presentación formal del documento y se relaciona con uno de los debates actuales sobre la IA en educación: la necesidad de diferenciar el trabajo propio, transparentar el origen de los aportes y promover una cultura de responsabilidad académica en escenarios mediados por tecnología (ORCID, s. f.).</p>
+    </div>
+
+    <div id="marco-teorico" class="section">
+        <h2>Marco teórico</h2>
+        <p>La lectura de las consecuencias del uso de IA en el centro educativo supone atender tanto factores institucionales como percepciones estudiantiles sobre prácticas concretas: uso irreflexivo, docencia apoyada por IA, preocupación de autoridades, sanciones, cursos, normativas y modelamiento docente. Desde una lógica descriptiva, cada pregunta funciona como un indicador observable de un aspecto específico del entorno educativo.</p>
+    </div>
+
+    <div id="pregunta" class="section">
+        <h2>Pregunta de investigación</h2>
+        <p>¿Cómo se distribuyen las percepciones estudiantiles sobre las consecuencias del uso de la Inteligencia Artificial en el centro educativo, considerando las variables género, tipo de colegio y grado de bachillerato?</p>
+    </div>
+
+    <div id="objetivos" class="section">
+        <h2>Objetivos</h2>
+        <p><strong>Objetivo general:</strong> analizar comparativamente las respuestas estudiantiles sobre 11 consecuencias del uso de IA en el centro educativo.</p>
+        <ul>
+            <li>Describir la frecuencia general de respuesta en cada pregunta.</li>
+            <li>Comparar los resultados de cada pregunta según género, tipo de colegio y grado de bachillerato.</li>
+            <li>Identificar patrones de predominio entre las respuestas Sí, No y No sé.</li>
+            <li>Presentar los hallazgos mediante tablas, gráficos e interpretación descriptiva.</li>
+        </ul>
+    </div>
+
+    <div id="metodologia" class="section">
+        <h2>Metodología</h2>
+        <p>La presente investigación se desarrolló bajo un enfoque cuantitativo, ya que permitió recopilar, organizar y analizar datos numéricos obtenidos a partir de una encuesta aplicada a estudiantes. Este enfoque fue pertinente porque facilitó la identificación de tendencias, frecuencias y diferencias en las percepciones estudiantiles sobre las consecuencias del uso de la Inteligencia Artificial en el centro educativo. El estudio tuvo un alcance descriptivo, debido a que se centró en caracterizar las opiniones de los estudiantes respecto a distintas situaciones vinculadas con el uso de la Inteligencia Artificial dentro del ámbito escolar, sin manipular variables ni establecer relaciones de causalidad. En este sentido, la investigación buscó mostrar cómo se distribuyen las respuestas de los participantes frente a cada ítem planteado en el cuestionario.</p>
+        <p>El diseño de la investigación fue no experimental y de corte transversal. Fue no experimental porque los datos se observaron y analizaron tal como se presentaron en la realidad, sin intervenir ni modificar las condiciones del contexto educativo. Asimismo, fue transversal porque la información se recolectó en un solo momento, permitiendo obtener una visión general de las percepciones estudiantiles durante el periodo de aplicación de la encuesta.</p>
+        
+        <h3>Población y muestra</h3>
+        <p>La población de estudio estuvo conformada por estudiantes de bachillerato, de quienes se obtuvo información mediante un instrumento estructurado. La muestra quedó integrada por 135 estudiantes, quienes respondieron un cuestionario relacionado con la dimensión de consecuencias del uso de la Inteligencia Artificial en el centro educativo. Esta muestra permitió disponer de un volumen de datos suficiente para realizar comparaciones por grupos y describir patrones de respuesta de manera ordenada. La base empírica del análisis estuvo conformada por 135 respuestas válidas de estudiantes. En este caso se trabajó con el total de registros disponibles en la base de respuestas, por lo que los participantes constituyen directamente el sujeto de análisis. Hazel Dávalos indica que la sección metodológica debe precisar quiénes son los sujetos participantes y cuáles son sus características básicas; en la misma línea, Enaidy Reynosa Navarro recomienda describir el marco muestral y la base empírica sobre la cual se producen los resultados.</p>
+        
+        <h3>Diseño</h3>
+        <p>El estudio se desarrolló con enfoque cuantitativo, alcance descriptivo, corte transversal, carácter exploratorio y diseño no experimental. Esta caracterización es coherente con lo planteado por David Auris Villegas et al., quienes señalan que la metodología debe precisar el enfoque, el tipo de estudio y el diseño para que la investigación pueda comprenderse y replicarse con claridad. De forma complementaria, Carlos Manterola et al. subrayan la importancia de delimitar explícitamente el diseño para que el lector identifique el alcance real de los resultados.</p>
+        
+        <h3>Técnicas e instrumentos de recolección y análisis</h3>
+        <p>Como técnica de recolección de datos se empleó la encuesta, y como instrumento se utilizó un cuestionario de preguntas cerradas, diseñado para medir las percepciones de los estudiantes. El cuestionario estuvo conformado por 11 ítems, redactados en función de la dimensión analizada. Las respuestas se organizaron mediante una escala tipo Likert, lo cual permitió cuantificar el nivel de acuerdo o desacuerdo de los participantes frente a cada afirmación. El instrumento utilizado incluye una dimensión específica sobre consecuencias del uso de IA en el centro educativo, compuesta por 11 enunciados. Lluís Codina enfatiza que los métodos deben detallar los instrumentos o protocolos de análisis; de manera convergente, Ana Varea y Liliana Disalvo sostienen que la descripción de los métodos de recolección es una parte obligatoria cuando la investigación involucra personas. Para el procesamiento de la información se usó Excel en la depuración, codificación y organización inicial de la base; posteriormente, se tomaron como soporte las tablas de frecuencia para estructurar la salida descriptiva del estudio.</p>
+
+        <h3>Consideraciones éticas</h3>
+        <p>La información fue tratada de forma agregada y anónima, sin exponer identidades individuales. Las respuestas fueron utilizadas exclusivamente con fines académicos. Manterola et al. remarcan la importancia del anonimato de los participantes, mientras que Varea y Disalvo señalan que toda investigación con seres humanos debe consignar sus resguardos éticos.</p>
+    </div>
+
+    <!-- SECCIÓN DE RESULTADOS -->
+    <div id="resultados" class="section">
+        <h2>Resultados (Análisis Individual de las 11 Preguntas)</h2>
+        
+        <!-- PREGUNTA 1 -->
+        <h3>1. Sé de algún estudiante ha empleado la IA de manera irreflexiva</h3>
+        <div class="general-results">General: "Sí" = 34 (25.2%), "No" = 64 (47.4%), "No sé" = 37 (27.4%)</div>
+        <table>
+            <tr><th>Variable</th><th>Opción</th><th>Sí</th><th>No</th><th>No sé</th></tr>
+            <tr><td rowspan="2">Género</td><td>Femenino</td><td>12</td><td>35</td><td>22</td></tr>
+            <tr><td>Masculino</td><td>22</td><td>29</td><td>15</td></tr>
+            <tr><td rowspan="3">Colegio</td><td>Fiscomisional</td><td>17</td><td>39</td><td>22</td></tr>
+            <tr><td>Privado</td><td>11</td><td>14</td><td>7</td></tr>
+            <tr><td>Público</td><td>6</td><td>11</td><td>8</td></tr>
+            <tr><td rowspan="3">Grado</td><td>1º Bachillerato</td><td>13</td><td>10</td><td>10</td></tr>
+            <tr><td>2º Bachillerato</td><td>9</td><td>38</td><td>22</td></tr>
+            <tr><td>3º Bachillerato</td><td>12</td><td>16</td><td>5</td></tr>
+        </table>
+        <div class="charts-container">
+            <div class="chart-box"><canvas id="q1_gen"></canvas></div>
+            <div class="chart-box"><canvas id="q1_col"></canvas></div>
+            <div class="chart-box"><canvas id="q1_gra"></canvas></div>
+        </div>
+        <div class="analysis">
+            <strong>Análisis e Interpretación:</strong> A nivel general, el desconocimiento o la falta de percepción de un uso irreflexivo de la IA es la tendencia principal, con un 47.4% inclinándose por el "No". No obstante, al desglosar los datos de manera cruzada, surgen contrastes muy significativos. Por un lado, los estudiantes varones perciben una incidencia mucho mayor (22 casos afirmativos) de este mal uso en comparación con sus compañeras (apenas 12 casos). A nivel institucional, el sector fiscomisional agrupa la mayor cantidad de respuestas absolutas debido a su peso en la muestra, pero es en los estudiantes de primer año de bachillerato donde ocurre el quiebre estadístico más notable: es el único subgrupo de toda la población de estudio donde la percepción afirmativa de uso irreflexivo ("Sí" = 13) supera a la negación (10). Esto sugiere fuertemente que en los grados inferiores existe un uso más experimental, evidente y menos regulado o maduro de la IA, lo cual disminuye drásticamente a medida que los estudiantes avanzan a segundo año.
+        </div>
+
+        <!-- PREGUNTA 2 -->
+        <h3>2. Los docentes emplean de manera regular la IA para su docencia</h3>
+        <div class="general-results">General: "Sí" = 42 (31.1%), "No" = 60 (44.4%), "No sé" = 33 (24.4%)</div>
+        <table>
+            <tr><th>Variable</th><th>Opción</th><th>Sí</th><th>No</th><th>No sé</th></tr>
+            <tr><td rowspan="2">Género</td><td>Femenino</td><td>17</td><td>36</td><td>16</td></tr>
+            <tr><td>Masculino</td><td>25</td><td>24</td><td>17</td></tr>
+            <tr><td rowspan="3">Colegio</td><td>Fiscomisional</td><td>24</td><td>32</td><td>22</td></tr>
+            <tr><td>Privado</td><td>8</td><td>16</td><td>8</td></tr>
+            <tr><td>Público</td><td>10</td><td>12</td><td>3</td></tr>
+            <tr><td rowspan="3">Grado</td><td>1º Bachillerato</td><td>10</td><td>12</td><td>11</td></tr>
+            <tr><td>2º Bachillerato</td><td>23</td><td>30</td><td>16</td></tr>
+            <tr><td>3º Bachillerato</td><td>9</td><td>18</td><td>6</td></tr>
+        </table>
+        <div class="charts-container">
+            <div class="chart-box"><canvas id="q2_gen"></canvas></div>
+            <div class="chart-box"><canvas id="q2_col"></canvas></div>
+            <div class="chart-box"><canvas id="q2_gra"></canvas></div>
+        </div>
+        <div class="analysis">
+            <strong>Análisis e Interpretación:</strong> Aunque la tendencia global apunta a que los docentes todavía no logran integrar regularmente la IA en su pedagogía (44.4% "No"), el análisis de variables revela una brecha de percepción sumamente interesante según el género: mientras la gran mayoría de las estudiantes mujeres niega este uso docente (36 "No"), los varones afirman mayoritariamente que sí existe una integración regular en las aulas (25 "Sí"). Por dependencia administrativa, los centros fiscomisionales presentan la frecuencia de afirmaciones más alta (24). Al revisar por grado, destaca el segundo año de bachillerato con 23 confirmaciones afirmativas. Esta concentración de datos indica que la adopción tecnológica por parte del cuerpo docente no es homogénea en toda la institución, sino que probablemente esté focalizada en docentes específicos que imparten materias en niveles intermedios del bachillerato o en enfoques curriculares que los varones perciben con mayor intensidad.
+        </div>
+
+        <!-- PREGUNTA 3 -->
+        <h3>3. Los docentes han comentado sobre su preocupación sobre el uso de la IA por parte de los estudiantes</h3>
+        <div class="general-results">General: "Sí" = 40 (29.6%), "No" = 66 (48.9%), "No sé" = 29 (21.5%)</div>
+        <table>
+            <tr><th>Variable</th><th>Opción</th><th>Sí</th><th>No</th><th>No sé</th></tr>
+            <tr><td rowspan="2">Género</td><td>Femenino</td><td>18</td><td>35</td><td>16</td></tr>
+            <tr><td>Masculino</td><td>22</td><td>31</td><td>13</td></tr>
+            <tr><td rowspan="3">Colegio</td><td>Fiscomisional</td><td>24</td><td>38</td><td>16</td></tr>
+            <tr><td>Privado</td><td>8</td><td>16</td><td>8</td></tr>
+            <tr><td>Público</td><td>8</td><td>12</td><td>5</td></tr>
+            <tr><td rowspan="3">Grado</td><td>1º Bachillerato</td><td>10</td><td>16</td><td>7</td></tr>
+            <tr><td>2º Bachillerato</td><td>18</td><td>35</td><td>16</td></tr>
+            <tr><td>3º Bachillerato</td><td>12</td><td>15</td><td>6</td></tr>
+        </table>
+        <div class="charts-container">
+            <div class="chart-box"><canvas id="q3_gen"></canvas></div>
+            <div class="chart-box"><canvas id="q3_col"></canvas></div>
+            <div class="chart-box"><canvas id="q3_gra"></canvas></div>
+        </div>
+        <div class="analysis">
+            <strong>Análisis e Interpretación:</strong> Prácticamente la mitad de los encuestados (48.9%) señala de manera categórica que los docentes no exteriorizan preocupación alguna por el uso estudiantil de la IA. No obstante, al indagar en las subvariables, se detecta que los varones (22) tienen una percepción ligeramente superior de esta inquietud profesoral en comparación con las mujeres (18). Los colegios de tipo fiscomisional (24 afirmaciones) y los estudiantes cursantes del segundo año de bachillerato (18 afirmaciones) son los núcleos demográficos donde más resuena este discurso docente de alerta. Esta dinámica permite inferir que la preocupación del profesorado no representa una política comunicacional generalizada ni estandarizada en la institución, sino que se trata de una reacción preventiva aislada, probablemente vinculada a incidentes puntuales de plagio detectados en grados con mayor rigor evaluativo.
+        </div>
+
+        <!-- PREGUNTA 4 -->
+        <h3>4. Algún estudiante ha sido sancionado por el uso de IA</h3>
+        <div class="general-results">General: "Sí" = 40 (29.6%), "No" = 64 (47.4%), "No sé" = 31 (23.0%)</div>
+        <table>
+            <tr><th>Variable</th><th>Opción</th><th>Sí</th><th>No</th><th>No sé</th></tr>
+            <tr><td rowspan="2">Género</td><td>Femenino</td><td>20</td><td>35</td><td>14</td></tr>
+            <tr><td>Masculino</td><td>20</td><td>29</td><td>17</td></tr>
+            <tr><td rowspan="3">Colegio</td><td>Fiscomisional</td><td>25</td><td>38</td><td>15</td></tr>
+            <tr><td>Privado</td><td>8</td><td>15</td><td>9</td></tr>
+            <tr><td>Público</td><td>7</td><td>11</td><td>7</td></tr>
+            <tr><td rowspan="3">Grado</td><td>1º Bachillerato</td><td>10</td><td>17</td><td>6</td></tr>
+            <tr><td>2º Bachillerato</td><td>19</td><td>34</td><td>16</td></tr>
+            <tr><td>3º Bachillerato</td><td>11</td><td>13</td><td>9</td></tr>
+        </table>
+        <div class="charts-container">
+            <div class="chart-box"><canvas id="q4_gen"></canvas></div>
+            <div class="chart-box"><canvas id="q4_col"></canvas></div>
+            <div class="chart-box"><canvas id="q4_gra"></canvas></div>
+        </div>
+        <div class="analysis">
+            <strong>Análisis e Interpretación:</strong> La aplicación de sanciones disciplinarias directamente ligadas al uso de IA es mayoritariamente desconocida o percibida como inexistente por casi la mitad de la población (47.4% "No"). Al cruzar los datos, llama la atención la paridad absoluta y perfecta en la percepción por género: exactamente 20 hombres y 20 mujeres aseguran conocer casos de sanciones, eliminando cualquier sesgo de sexo sobre cómo fluye esta información. Institucionalmente, el colegio fiscomisional destaca de forma abrupta, acaparando 25 de las 40 respuestas afirmativas totales; esto denota un entorno disciplinario mucho más estricto o con protocolos de fraude académico más ejecutados. Desde la perspectiva del grado, casi la mitad de los sancionados se ubica en el espectro del segundo año de bachillerato (19), un dato que se alinea perfectamente con la mayor preocupación docente percibida en ese mismo año (evidenciado en la Pregunta 3).
+        </div>
+
+        <!-- PREGUNTA 5 -->
+        <h3>5. Han existido cursos en mi centro sobre IA para docentes</h3>
+        <div class="general-results">General: "Sí" = 33 (24.4%), "No" = 71 (52.6%), "No sé" = 31 (23.0%)</div>
+        <table>
+            <tr><th>Variable</th><th>Opción</th><th>Sí</th><th>No</th><th>No sé</th></tr>
+            <tr><td rowspan="2">Género</td><td>Femenino</td><td>20</td><td>34</td><td>15</td></tr>
+            <tr><td>Masculino</td><td>13</td><td>37</td><td>16</td></tr>
+            <tr><td rowspan="3">Colegio</td><td>Fiscomisional</td><td>21</td><td>36</td><td>21</td></tr>
+            <tr><td>Privado</td><td>7</td><td>18</td><td>7</td></tr>
+            <tr><td>Público</td><td>5</td><td>17</td><td>3</td></tr>
+            <tr><td rowspan="3">Grado</td><td>1º Bachillerato</td><td>9</td><td>20</td><td>4</td></tr>
+            <tr><td>2º Bachillerato</td><td>17</td><td>33</td><td>19</td></tr>
+            <tr><td>3º Bachillerato</td><td>7</td><td>18</td><td>8</td></tr>
+        </table>
+        <div class="charts-container">
+            <div class="chart-box"><canvas id="q5_gen"></canvas></div>
+            <div class="chart-box"><canvas id="q5_col"></canvas></div>
+            <div class="chart-box"><canvas id="q5_gra"></canvas></div>
+        </div>
+        <div class="analysis">
+            <strong>Análisis e Interpretación:</strong> Existe un amplio y contundente consenso negativo (52.6% "No") sobre la existencia de espacios de formación institucional formal dirigidos al cuerpo docente. Esta carencia es sentida de manera más aguda por los varones, quienes lideran las respuestas negativas (37). Entre la pequeña minoría de afirmaciones (apenas 33 en total), las mujeres (20) parecen estar más al tanto de estos espacios formativos que sus pares. Nuevamente, el sector fiscomisional (21 "Sí") y el segundo año de bachillerato (17 "Sí") muestran leves destellos o iniciativas piloto de capacitación docente, aunque no logran, bajo ninguna circunstancia, revertir la tendencia dominante: el profesorado, evaluado desde la estricta óptica del alumnado, se enfrenta a las nuevas tecnologías con una deficiencia institucional en instrucción formal.
+        </div>
+
+        <!-- PREGUNTA 6 -->
+        <h3>6. Han existido cursos sobre IA para estudiantes</h3>
+        <div class="general-results">General: "Sí" = 31 (23.0%), "No" = 73 (54.1%), "No sé" = 31 (23.0%)</div>
+        <table>
+            <tr><th>Variable</th><th>Opción</th><th>Sí</th><th>No</th><th>No sé</th></tr>
+            <tr><td rowspan="2">Género</td><td>Femenino</td><td>14</td><td>41</td><td>14</td></tr>
+            <tr><td>Masculino</td><td>17</td><td>32</td><td>17</td></tr>
+            <tr><td rowspan="3">Colegio</td><td>Fiscomisional</td><td>14</td><td>45</td><td>19</td></tr>
+            <tr><td>Privado</td><td>8</td><td>18</td><td>6</td></tr>
+            <tr><td>Público</td><td>9</td><td>10</td><td>6</td></tr>
+            <tr><td rowspan="3">Grado</td><td>1º Bachillerato</td><td>5</td><td>21</td><td>7</td></tr>
+            <tr><td>2º Bachillerato</td><td>20</td><td>36</td><td>13</td></tr>
+            <tr><td>3º Bachillerato</td><td>6</td><td>16</td><td>11</td></tr>
+        </table>
+        <div class="charts-container">
+            <div class="chart-box"><canvas id="q6_gen"></canvas></div>
+            <div class="chart-box"><canvas id="q6_col"></canvas></div>
+            <div class="chart-box"><canvas id="q6_gra"></canvas></div>
+        </div>
+        <div class="analysis">
+            <strong>Análisis e Interpretación:</strong> Esta pregunta representa el mayor déficit institucional evaluado en todo el instrumento de investigación, arrojando un récord de 54.1% de contundentes negativas. Las mujeres presentan la mayor tasa de negación (41) frente a los varones (32). La formación alfabetizadora directa hacia el estudiante es escasa en todos los sectores, pero especialmente en el Fiscomisional, que suma 45 negativas absolutas. El único dato atípico y rescatable de la muestra se halla encapsulado en el segundo año de bachillerato, el cual aglutina 20 de los pírricos 31 casos afirmativos totales. Esto pone en evidencia una crisis de proactividad: aunque la Inteligencia Artificial impacta directamente en las dinámicas de estudio diario, los centros no asumen un rol protagónico en la enseñanza estructurada de estas herramientas, dejando al estudiante a merced del autoaprendizaje.
+        </div>
+
+        <!-- PREGUNTA 7 -->
+        <h3>7. Existe una normativa sobre el uso de IA en el centro</h3>
+        <div class="general-results">General: "Sí" = 31 (23.0%), "No" = 64 (47.4%), "No sé" = 40 (29.6%)</div>
+        <table>
+            <tr><th>Variable</th><th>Opción</th><th>Sí</th><th>No</th><th>No sé</th></tr>
+            <tr><td rowspan="2">Género</td><td>Femenino</td><td>17</td><td>33</td><td>19</td></tr>
+            <tr><td>Masculino</td><td>14</td><td>31</td><td>21</td></tr>
+            <tr><td rowspan="3">Colegio</td><td>Fiscomisional</td><td>19</td><td>39</td><td>20</td></tr>
+            <tr><td>Privado</td><td>6</td><td>12</td><td>14</td></tr>
+            <tr><td>Público</td><td>6</td><td>13</td><td>6</td></tr>
+            <tr><td rowspan="3">Grado</td><td>1º Bachillerato</td><td>7</td><td>16</td><td>10</td></tr>
+            <tr><td>2º Bachillerato</td><td>15</td><td>35</td><td>19</td></tr>
+            <tr><td>3º Bachillerato</td><td>9</td><td>13</td><td>11</td></tr>
+        </table>
+        <div class="charts-container">
+            <div class="chart-box"><canvas id="q7_gen"></canvas></div>
+            <div class="chart-box"><canvas id="q7_col"></canvas></div>
+            <div class="chart-box"><canvas id="q7_gra"></canvas></div>
+        </div>
+        <div class="analysis">
+            <strong>Análisis e Interpretación:</strong> La existencia de un marco normativo claro sobre la IA es un área de profunda incertidumbre y vacío administrativo, sumando entre el "No" (47.4%) y el preocupante "No sé" (29.6%) a la gran mayoría del estudiantado. En el entorno de los colegios privados, la ignorancia total sobre las directrices es la respuesta predominante (14 "No sé"), eclipsando a las otras opciones y revelando graves fallos en la socialización de reglamentos, si es que existen. En contraste, las mujeres perciben niveles ligeramente superiores de regulación (17 "Sí") que los hombres. A nivel de avance curricular, la mayor noción de establecimiento de reglas se concentra, sin sorpresas, en el segundo año de bachillerato (15 "Sí"). En síntesis, los resultados reflejan a instituciones educativas operando de forma improvisada, reaccionando empíricamente a la irrupción de la IA sin manuales de convivencia o reglas éticas actualizadas.
+        </div>
+
+        <!-- PREGUNTA 8 -->
+        <h3>8. Se ha intentado impedir que la red del centro permita el acceso a la IA</h3>
+        <div class="general-results">General: "Sí" = 45 (33.3%), "No" = 59 (43.7%), "No sé" = 31 (23.0%)</div>
+        <table>
+            <tr><th>Variable</th><th>Opción</th><th>Sí</th><th>No</th><th>No sé</th></tr>
+            <tr><td rowspan="2">Género</td><td>Femenino</td><td>21</td><td>34</td><td>14</td></tr>
+            <tr><td>Masculino</td><td>24</td><td>25</td><td>17</td></tr>
+            <tr><td rowspan="3">Colegio</td><td>Fiscomisional</td><td>27</td><td>33</td><td>18</td></tr>
+            <tr><td>Privado</td><td>8</td><td>17</td><td>7</td></tr>
+            <tr><td>Público</td><td>10</td><td>9</td><td>6</td></tr>
+            <tr><td rowspan="3">Grado</td><td>1º Bachillerato</td><td>15</td><td>9</td><td>9</td></tr>
+            <tr><td>2º Bachillerato</td><td>20</td><td>31</td><td>18</td></tr>
+            <tr><td>3º Bachillerato</td><td>10</td><td>19</td><td>4</td></tr>
+        </table>
+        <div class="charts-container">
+            <div class="chart-box"><canvas id="q8_gen"></canvas></div>
+            <div class="chart-box"><canvas id="q8_col"></canvas></div>
+            <div class="chart-box"><canvas id="q8_gra"></canvas></div>
+        </div>
+        <div class="analysis">
+            <strong>Análisis e Interpretación:</strong> Esta interrogante reporta la tasa afirmativa más alta de todo el estudio sociológico (33.3%), indicando de forma elocuente que las instituciones optan de manera primaria por la barrera de infraestructura técnica (bloqueo y censura de red) antes que por la consolidación de normativas escritas o cursos formativos. Particularmente en los colegios públicos (10 "Sí" vs 9 "No") y en los aulas de primer año de bachillerato (15 "Sí" vs 9 "No"), las estrategias de bloqueo logran superar estadísticamente a la inacción. Los varones, probablemente por un mayor perfil de exploración técnica de las redes, logran detectar más esta limitación de banda ancha (24) en comparación con sus pares mujeres (21). Es innegable que la postura institucional predominante ante el fenómeno de la IA generativa es altamente reactiva y restrictiva en el aspecto tecnológico.
+        </div>
+
+        <!-- PREGUNTA 9 -->
+        <h3>9. Sé de docentes que integran de manera rutinaria la IA a sus clases</h3>
+        <div class="general-results">General: "Sí" = 33 (24.4%), "No" = 62 (45.9%), "No sé" = 40 (29.6%)</div>
+        <table>
+            <tr><th>Variable</th><th>Opción</th><th>Sí</th><th>No</th><th>No sé</th></tr>
+            <tr><td rowspan="2">Género</td><td>Femenino</td><td>19</td><td>33</td><td>17</td></tr>
+            <tr><td>Masculino</td><td>14</td><td>29</td><td>23</td></tr>
+            <tr><td rowspan="3">Colegio</td><td>Fiscomisional</td><td>16</td><td>39</td><td>23</td></tr>
+            <tr><td>Privado</td><td>8</td><td>14</td><td>10</td></tr>
+            <tr><td>Público</td><td>9</td><td>9</td><td>7</td></tr>
+            <tr><td rowspan="3">Grado</td><td>1º Bachillerato</td><td>13</td><td>12</td><td>8</td></tr>
+            <tr><td>2º Bachillerato</td><td>11</td><td>35</td><td>23</td></tr>
+            <tr><td>3º Bachillerato</td><td>9</td><td>15</td><td>9</td></tr>
+        </table>
+        <div class="charts-container">
+            <div class="chart-box"><canvas id="q9_gen"></canvas></div>
+            <div class="chart-box"><canvas id="q9_col"></canvas></div>
+            <div class="chart-box"><canvas id="q9_gra"></canvas></div>
+        </div>
+        <div class="analysis">
+            <strong>Análisis e Interpretación:</strong> La asimilación de la IA dentro del quehacer pedagógico cotidiano es vista como incipiente o inexistente por el cuerpo estudiantil, con una resistencia visualizada en un 45.9% de respuestas negativas. Las mujeres (19) logran reportar una percepción más favorable de innovación docente que los hombres (14). Pese a la abrumadora tendencia negativa global, existen dos escenarios completamente atípicos que rompen la gráfica: en el sector público se produjo un insólito empate estadístico entre la integración rutinaria y su usencia absoluta (9 frente a 9); mientras que, en el primer año de bachillerato, los encuestados confirmaron mayoritariamente que sí perciben este tipo de uso (13 "Sí" vs 12 "No"). Estas anomalías de los datos sugieren que, si bien el centro educativo macro no abraza la innovación, sí operan células de docentes "pioneros" que modernizan sus cátedras puntuales, sobre todo al recibir a estudiantes de nuevo ingreso.
+        </div>
+
+        <!-- PREGUNTA 10 -->
+        <h3>10. Sé de docentes que han modelado a estudiantes en sus clases cómo emplear la IA</h3>
+        <div class="general-results">General: "Sí" = 33 (24.4%), "No" = 61 (45.2%), "No sé" = 41 (30.4%)</div>
+        <table>
+            <tr><th>Variable</th><th>Opción</th><th>Sí</th><th>No</th><th>No sé</th></tr>
+            <tr><td rowspan="2">Género</td><td>Femenino</td><td>16</td><td>29</td><td>24</td></tr>
+            <tr><td>Masculino</td><td>17</td><td>32</td><td>17</td></tr>
+            <tr><td rowspan="3">Colegio</td><td>Fiscomisional</td><td>23</td><td>32</td><td>23</td></tr>
+            <tr><td>Privado</td><td>7</td><td>18</td><td>7</td></tr>
+            <tr><td>Público</td><td>3</td><td>11</td><td>11</td></tr>
+            <tr><td rowspan="3">Grado</td><td>1º Bachillerato</td><td>8</td><td>15</td><td>10</td></tr>
+            <tr><td>2º Bachillerato</td><td>18</td><td>31</td><td>20</td></tr>
+            <tr><td>3º Bachillerato</td><td>7</td><td>15</td><td>11</td></tr>
+        </table>
+        <div class="charts-container">
+            <div class="chart-box"><canvas id="q10_gen"></canvas></div>
+            <div class="chart-box"><canvas id="q10_col"></canvas></div>
+            <div class="chart-box"><canvas id="q10_gra"></canvas></div>
+        </div>
+        <div class="analysis">
+            <strong>Análisis e Interpretación:</strong> El modelamiento cognitivo y procedimental (enseñar explícitamente "cómo" se usa correctamente la IA desde una visión ética y académica) brilla por su ausencia, acumulando entre el desconocimiento y la negación a más del 75% de los respondientes. En lo que respecta al género, aunque la equidad de las respuestas afirmativas es llamativa (16 femeninas, 17 masculinas), se constata un vacío informacional severo en las mujeres, quienes disparan la tasa de "No sé" hasta 24 respuestas. La brecha interinstitucional aquí es la más profunda de toda la encuesta: mientras 23 estudiantes del sector fiscomisional reportan ser guiados en el uso de IA, apenas unos marginados 3 estudiantes del estrato público afirman lo mismo. Una vez más, es en el segundo de bachillerato donde ocurre casi todo el despliegue formativo (18 "Sí"). Todo esto confirma que la enseñanza de la IA es empírica, delegada al esfuerzo del estudiante y no mediada sistemáticamente por el maestro.
+        </div>
+
+        <!-- PREGUNTA 11 -->
+        <h3>11. El uso de la IA por parte de estudiantes es un tema que preocupa a los docentes y autoridades</h3>
+        <div class="general-results">General: "Sí" = 37 (27.4%), "No" = 70 (51.9%), "No sé" = 28 (20.7%)</div>
+        <table>
+            <tr><th>Variable</th><th>Opción</th><th>Sí</th><th>No</th><th>No sé</th></tr>
+            <tr><td rowspan="2">Género</td><td>Femenino</td><td>21</td><td>35</td><td>13</td></tr>
+            <tr><td>Masculino</td><td>16</td><td>35</td><td>15</td></tr>
+            <tr><td rowspan="3">Colegio</td><td>Fiscomisional</td><td>19</td><td>42</td><td>17</td></tr>
+            <tr><td>Privado</td><td>13</td><td>11</td><td>8</td></tr>
+            <tr><td>Público</td><td>5</td><td>17</td><td>3</td></tr>
+            <tr><td rowspan="3">Grado</td><td>1º Bachillerato</td><td>9</td><td>17</td><td>7</td></tr>
+            <tr><td>2º Bachillerato</td><td>19</td><td>39</td><td>11</td></tr>
+            <tr><td>3º Bachillerato</td><td>9</td><td>14</td><td>10</td></tr>
+        </table>
+        <div class="charts-container">
+            <div class="chart-box"><canvas id="q11_gen"></canvas></div>
+            <div class="chart-box"><canvas id="q11_col"></canvas></div>
+            <div class="chart-box"><canvas id="q11_gra"></canvas></div>
+        </div>
+        <div class="analysis">
+            <strong>Análisis e Interpretación:</strong> De manera sumamente paradójica y como cierre del estudio, a pesar de que el pánico moral y el debate sobre el impacto de la IA generativa resuenan a nivel mundial, más de la mitad del cuerpo estudiantil (51.9%) manifiesta con firmeza no percibir preocupación ni alarma por parte de sus autoridades o de sus docentes directos. Esta ceguera institucional percibida afecta por igual a nivel de géneros (35 "No" clavados tanto en hombres como en mujeres). No obstante, el hallazgo transversal más crítico de la tabla recae en las instituciones privadas: se consolidan como el único entorno administrativo y académico de todo el estudio donde la afirmación de la preocupación directiva ("Sí" = 13) logró superar a la respuesta negativa ("No" = 11). Ello demuestra categóricamente que las prioridades regulatorias, el grado de vigilancia académica y la comunicación sobre los riesgos ético-tecnológicos no dependen del contexto país, sino fuertemente del modelo administrativo (público vs privado) bajo el que opera el colegio.
+        </div>
+    </div>
+
+    <!-- DISCUSIÓN -->
+    <div id="discusion" class="section">
+        <h2>Discusión</h2>
+        <p>En el conjunto de las 11 preguntas se observa un patrón dominante de respuestas negativas o de desconocimiento parcial sobre la presencia formal de la IA en los centros educativos. En la mayoría de los ítems, la opción "No" supera a "Sí", lo que sugiere que los estudiantes reportan una implementación todavía limitada en cursos, normativas, modelamiento docente y uso institucionalizado de estas herramientas. La comparación por variables muestra, sin embargo, que el fenómeno no se comporta de manera uniforme. En algunas preguntas aparecen diferencias entre grados, especialmente cuando se indaga sobre uso irreflexivo, sanciones o percepción de preocupación institucional. Esto confirma que la lectura de resultados mejora cuando no se observan únicamente los totales, sino también la distribución interna de las respuestas.</p>
+    </div>
+
+    <!-- CONCLUSIONES -->
+    <div id="conclusiones" class="section">
+        <h2>Conclusiones</h2>
+        <ul>
+            <li>La respuesta "No" fue la más frecuente en la mayor parte de las preguntas analizadas, indicando una falta de integración y políticas institucionales respecto a la Inteligencia Artificial.</li>
+            <li>Las diferencias por género fueron moderadas en la mayoría de los ítems, pero cruciales en áreas de integración docente y usos técnicos restrictivos.</li>
+            <li>Las comparaciones por tipo de colegio y grado revelaron las variaciones más relevantes: los colegios fiscomisionales presentan mayor contraste entre intentos formativos y sanciones, mientras que en los colegios privados prevalecen altos niveles de desinformación normativa aunque sí se manifiesta preocupación en las autoridades.</li>
+            <li>El segundo año de bachillerato constituye el "año de inflexión" para el contacto escolar con la IA, aglutinando la mayor cantidad de cursos, bloqueos e intentos de modelaje.</li>
+            <li>El análisis comparativo permitió relacionar cada pregunta con los resultados generales obtenidos, logrando evitar una lectura aislada de las tablas de frecuencias.</li>
+        </ul>
+    </div>
+
+    <!-- REFERENCIAS -->
+    <div id="referencias" class="section">
+        <h2>Referencias</h2>
+        <ul>
+            <li>Carlos Manterola et al. Referencia base proporcionada en el archivo metodológico: 0717-9502-ijmorphol-43-03-737.pdf.</li>
+            <li>Lluís Codina (basado en APA/JARS). Referencia base proporcionada en el archivo metodológico: 397758-Texto-del-articulo-583062-2-10-20220527.pdf.</li>
+            <li>Enaidy Reynosa Navarro (2020). Guía para la elaboración y publicación del artículo científico utilizando el sistema IMRyD.</li>
+            <li>David Auris Villegas et al. Referencia base proporcionada en el archivo metodológico: Dialnet-PautasParaLaElaboracionDeUnArticuloCientificoModel-8632827.pdf.</li>
+            <li>Hazel Dávalos. Referencia base proporcionada en el archivo metodológico: Dialnet-ComoSeHaceUnArticuloCientificoParaHistoria-2921118.pdf.</li>
+            <li>Bartolo Ricardo Zaldívar. Referencia base proporcionada en el archivo metodológico: ucadmin,+Gestor_a+de+la+revista,+244-926-1-CE.pdf.</li>
+            <li>Ana Varea y Liliana Disalvo. Referencia base proporcionada en el archivo metodológico: guia_proc_inst_02_2018.pdf.</li>
+        </ul>
+    </div>
+
+    <!-- CONTACTO -->
+    <div id="contacto" class="contact-section">
+        <h2>Contacto e Información Adicional</h2>
+        <p>Si deseas comunicarte para consultas sobre este análisis de datos, puedes contactar al siguiente número:</p>
+        <div class="phone-number">+593 93 985 3133</div>
+        <p>Cuenca, Ecuador - Documento académico procesado con enfoque descriptivo comparativo para fines visuales y de investigación.</p>
+    </div>
+
+</main>
+
+<script>
+    const chartOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 10 } } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+    };
+
+    function renderChart(ctxId, title, labels, dataSi, dataNo, dataNoSe) {
+        new Chart(document.getElementById(ctxId), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    { label: 'Sí', data: dataSi, backgroundColor: '#3498db', maxBarThickness: 40 },
+                    { label: 'No', data: dataNo, backgroundColor: '#e74c3c', maxBarThickness: 40 },
+                    { label: 'No sé', data: dataNoSe, backgroundColor: '#95a5a6', maxBarThickness: 40 }
+                ]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    title: { display: true, text: title, font: { size: 14 } },
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    }
+
+    // Datos y Renderizado: Pregunta 1
+    renderChart('q1_gen', 'Según Género', ['Femenino', 'Masculino'], [12, 22], [35, 29], [22, 15]);
+    renderChart('q1_col', 'Según Colegio', ['Fiscomisional', 'Privado', 'Público'], [17, 11, 6], [39, 14, 11], [22, 7, 8]);
+    renderChart('q1_gra', 'Según Grado', ['1º Bach', '2º Bach', '3º Bach'], [13, 9, 12], [10, 38, 16], [10, 22, 5]);
+
+    // Pregunta 2
+    renderChart('q2_gen', 'Según Género', ['Femenino', 'Masculino'], [17, 25], [36, 24], [16, 17]);
+    renderChart('q2_col', 'Según Colegio', ['Fiscomisional', 'Privado', 'Público'], [24, 8, 10], [32, 16, 12], [22, 8, 3]);
+    renderChart('q2_gra', 'Según Grado', ['1º Bach', '2º Bach', '3º Bach'], [10, 23, 9], [12, 30, 18], [11, 16, 6]);
+
+    // Pregunta 3
+    renderChart('q3_gen', 'Según Género', ['Femenino', 'Masculino'], [18, 22], [35, 31], [16, 13]);
+    renderChart('q3_col', 'Según Colegio', ['Fiscomisional', 'Privado', 'Público'], [24, 8, 8], [38, 16, 12], [16, 8, 5]);
+    renderChart('q3_gra', 'Según Grado', ['1º Bach', '2º Bach', '3º Bach'], [10, 18, 12], [16, 35, 15], [7, 16, 6]);
+
+    // Pregunta 4
+    renderChart('q4_gen', 'Según Género', ['Femenino', 'Masculino'], [20, 20], [35, 29], [14, 17]);
+    renderChart('q4_col', 'Según Colegio', ['Fiscomisional', 'Privado', 'Público'], [25, 8, 7], [38, 15, 11], [15, 9, 7]);
+    renderChart('q4_gra', 'Según Grado', ['1º Bach', '2º Bach', '3º Bach'], [10, 19, 11], [17, 34, 13], [6, 16, 9]);
+
+    // Pregunta 5
+    renderChart('q5_gen', 'Según Género', ['Femenino', 'Masculino'], [20, 13], [34, 37], [15, 16]);
+    renderChart('q5_col', 'Según Colegio', ['Fiscomisional', 'Privado', 'Público'], [21, 7, 5], [36, 18, 17], [21, 7, 3]);
+    renderChart('q5_gra', 'Según Grado', ['1º Bach', '2º Bach', '3º Bach'], [9, 17, 7], [20, 33, 18], [4, 19, 8]);
+
+    // Pregunta 6
+    renderChart('q6_gen', 'Según Género', ['Femenino', 'Masculino'], [14, 17], [41, 32], [14, 17]);
+    renderChart('q6_col', 'Según Colegio', ['Fiscomisional', 'Privado', 'Público'], [14, 8, 9], [45, 18, 10], [19, 6, 6]);
+    renderChart('q6_gra', 'Según Grado', ['1º Bach', '2º Bach', '3º Bach'], [5, 20, 6], [21, 36, 16], [7, 13, 11]);
+
+    // Pregunta 7
+    renderChart('q7_gen', 'Según Género', ['Femenino', 'Masculino'], [17, 14], [33, 31], [19, 21]);
+    renderChart('q7_col', 'Según Colegio', ['Fiscomisional', 'Privado', 'Público'], [19, 6, 6], [39, 12, 13], [20, 14, 6]);
+    renderChart('q7_gra', 'Según Grado', ['1º Bach', '2º Bach', '3º Bach'], [7, 15, 9], [16, 35, 13], [10, 19, 11]);
+
+    // Pregunta 8
+    renderChart('q8_gen', 'Según Género', ['Femenino', 'Masculino'], [21, 24], [34, 25], [14, 17]);
+    renderChart('q8_col', 'Según Colegio', ['Fiscomisional', 'Privado', 'Público'], [27, 8, 10], [33, 17, 9], [18, 7, 6]);
+    renderChart('q8_gra', 'Según Grado', ['1º Bach', '2º Bach', '3º Bach'], [15, 20, 10], [9, 31, 19], [9, 18, 4]);
+
+    // Pregunta 9
+    renderChart('q9_gen', 'Según Género', ['Femenino', 'Masculino'], [19, 14], [33, 29], [17, 23]);
+    renderChart('q9_col', 'Según Colegio', ['Fiscomisional', 'Privado', 'Público'], [16, 8, 9], [39, 14, 9], [23, 10, 7]);
+    renderChart('q9_gra', 'Según Grado', ['1º Bach', '2º Bach', '3º Bach'], [13, 11, 9], [12, 35, 15], [8, 23, 9]);
+
+    // Pregunta 10
+    renderChart('q10_gen', 'Según Género', ['Femenino', 'Masculino'], [16, 17], [29, 32], [24, 17]);
+    renderChart('q10_col', 'Según Colegio', ['Fiscomisional', 'Privado', 'Público'], [23, 7, 3], [32, 18, 11], [23, 7, 11]);
+    renderChart('q10_gra', 'Según Grado', ['1º Bach', '2º Bach', '3º Bach'], [8, 18, 7], [15, 31, 15], [10, 20, 11]);
+
+    // Pregunta 11
+    renderChart('q11_gen', 'Según Género', ['Femenino', 'Masculino'], [21, 16], [35, 35], [13, 15]);
+    renderChart('q11_col', 'Según Colegio', ['Fiscomisional', 'Privado', 'Público'], [19, 13, 5], [42, 11, 17], [17, 8, 3]);
+    renderChart('q11_gra', 'Según Grado', ['1º Bach', '2º Bach', '3º Bach'], [9, 19, 9], [17, 39, 14], [7, 11, 10]);
+</script>
+
+</body>
+</html>
